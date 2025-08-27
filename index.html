@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mini X Clone</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #15202b;
+    color: white;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 250px;
+    background-color: #0f1419;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar .logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1da1f2;
+    margin-bottom: 30px;
+  }
+
+  .sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 25px;
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+
+  .sidebar nav a:hover,
+  .sidebar nav a.active {
+    background-color: #1da1f2;
+    color: #15202b;
+  }
+
+  /* Main content */
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #38444d;
+  }
+
+  /* Header */
+  header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #38444d;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* Tweet input */
+  .tweet-box {
+    padding: 15px 20px;
+    border-bottom: 1px solid #38444d;
+  }
+
+  .tweet-box textarea {
+    width: 100%;
+    background-color: #192734;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 16px;
+    padding: 12px 15px;
+    resize: none;
+    height: 80px;
+  }
+
+  .tweet-box button {
+    background-color: #1da1f2;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    float: right;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+  }
+
+  .tweet-box button:disabled {
+    background-color: #8ecdf7;
+    cursor: not-allowed;
+  }
+
+  /* Feed */
+  .feed {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 20px;
+  }
+
+  /* Single tweet */
+  .tweet {
+    background-color: #192734;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+
+  .tweet .user {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1da1f2;
+  }
+
+  .tweet .content {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">X</div>
+    <nav>
+      <a href="#" class="active">หน้าแรก</a>
+      <a href="#">ค้นหา</a>
+      <a href="#">แจ้งเตือน</a>
+      <a href="#">ข้อความ</a>
+      <a href="#">โปรไฟล์</a>
+      <a href="#">ตั้งค่า</a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <header>หน้าแรก</header>
+
+    <div class="tweet-box">
+      <textarea id="tweetInput" placeholder="อะไรกำลังเกิดขึ้น? (280 ตัวอักษร)" maxlength="280"></textarea>
+      <button id="tweetBtn" disabled>โพสต์</button>
+    </div>
+
+    <div class="feed" id="feed">
+      <!-- ทวีตจะมาแสดงที่นี่ -->
+    </div>
+  </div>
+
+<script>
+  const tweetInput = document.getElementById('tweetInput');
+  const tweetBtn = document.getElementById('tweetBtn');
+  const feed = document.getElementById('feed');
+
+  // เปิดปิดปุ่มโพสต์ตามข้อความใน textarea
+  tweetInput.addEventListener('input', () => {
+    tweetBtn.disabled = tweetInput.value.trim() === '';
+  });
+
+  // เมื่อกดปุ่มโพสต์
+  tweetBtn.addEventListener('click', () => {
+    const text = tweetInput.value.trim();
+    if (text.length === 0) return;
+
+    // สร้างองค์ประกอบทวีตใหม่
+    const tweetEl = document.createElement('div');
+    tweetEl.classList.add('tweet');
+
+    // ใส่ชื่อผู้ใช้สมมติ และข้อความ
+    tweetEl.innerHTML = `
+      <div class="user">@user</div>
+      <div class="content">${text.replace(/\n/g, '<br>')}</div>
+    `;
+
+    // แสดงทวีตด้านบนสุด
+    feed.prepend(tweetEl);
+
+    // เคลียร์ textarea และปิดปุ่มโพสต์
+    tweetInput.value = '';
+    tweetBtn.disabled = true;
+  });
+</script>
+
+</body>
+</html>
